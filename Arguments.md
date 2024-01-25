@@ -1,6 +1,6 @@
 All the arguments passed to the function `diver()` or `cdiver()`.
 
-## Mandatory Arguments
+# Mandatory Arguments
 
 ### double precision `func()`
 The objective function to optimise, assumed to be positive definite; should generally correspond to the negative log-likelihood for statistical scans. See example driving programs for suggested use. Must take the following arguments:
@@ -19,8 +19,10 @@ An array of size `D`, giving the desired upper bounds of the parameter space.
 ### character `path`
 The path to which output files should be saved
 
-## Optional Arguments
+# Optional Arguments
 These will generally default to sensible values if left unspecified.
+
+## Parameter Space Options 
 
 ### integer `nDerived`
 The number of derived quantities to be calculated by the likelihood/objective function.
@@ -34,6 +36,8 @@ A vector listing all dimensions of the parameter space that should be treated as
 Evolve discrete parameters as separate populations. Default is `false`. See Sec. 10.2.3 of the paper for
 details.
 
+## Iteration Count Options
+
 ### integer `maxciv`
 The maximum number of ‘civilisations’ to run. A civilisation is a full DE run with multiple generations, which terminates either because it has converged or reached generation number `maxgen`. If `doBayesian` is true, Diver will run additional civilisations up to `maxciv` until
 the approximate Bayesian evidence has converged; if `doBayesian` is `false`, Diver will simply repeat DE optimisation `maxciv` times, and save the results as a single set of samples. Default value is `2000 if doBayesian else `1`.
@@ -41,6 +45,8 @@ the approximate Bayesian evidence has converged; if `doBayesian` is `false`, Div
 ### integer `maxgen`
 The maximum number of generations for the DE run. Usually the default convergence criterion will cause Diver to end the DE run before
 this number has been reached. Default value is `300`.
+
+## Differential Evolution Options
 
 ### integer `NP`
 The population size. Larger populations take longer to run but are less likely to become trapped in local minima. Small populations run more quickly because they require fewer likelihood/objective evaluations per generation, but they lack diversity and may converge prematurely. The default is set to `10D`; we recommend that `NP` never be set to less than `D`. If Diver is invoked using MPI, the actual population size will be increased from the requested size until it is a multiple of the number of MPI processes to be used.
@@ -78,8 +84,41 @@ Use self-adaptive rand/1/bin differential evolution, as described in section 10.
 ### logical `lambdajDE`
 Use self-adaptive rand-to-best/1/bin differential evolution, as described in section 10.2.2 of the paper. If this option is `true`, the values set for `F`, `Cr`, `lambda`, `current`, `expon`, and `jDE` are ignored. If less aggressive optimisation is required, we recommend that this be turned off, and `jDE` used instead.
 
+## Convergence Options
+
 ### double precision `convthresh`
 The threshold for convergence of one differential evolution population (a ‘civilisation’). The smoothed fractional improvement in the population over successive generations must drop below this value for a population to achieve convergence. Assuming that the likelihood/objective function `func()` has been chosen to return $\ln L$, the smoothed fractional improvement in the mean is defined as:
 $$\delta_\text{smooth} =  \frac{1}{n} \sum_{i=j}^{j-n+1} \left(1 - \frac{ \sum_\text{population} \ln L_{i-1} }{ \sum_\text{population} \ln L_{i} } \right)$$
 where $i$ is the generation index, $j$ is the current generation number, and $n$ is the population smoothing length, given by `convsteps`.
-The default value of `convthresh` is 0.001.
+The default value of `convthresh` is `0.001`.
+
+### integer `convsteps`
+The number of generations over which to smooth the fractional improvement of the mean population value of the likelihood/objective function when testing for convergence. The default value is `10`.
+
+### logical `removeDuplicates`
+Remove duplicate vectors within a single generation. Turning this on is generally good for population diversity. The default value is `true` unless `jDE`, `lambdajDE` or `current` is `true`, since these mutation strategies are extremely unlikely to produce duplicates. However, if MPI is enabled, `removeDuplicates` defaults to `true` no matter the mutation strategy, as it is a useful debug check against some MPI problems.
+
+## Bayesian Evidence Options
+
+### logical `doBayesian`
+Estimate posterior weights of population members, and the natural log of the Bayesian evidence $\ln Z$; see Sec. 10.2.5 of the paper. Default value is `false`.
+
+### double precision `prior()`
+The prior function to be accounted for in approximate Bayesian computations; see Sec. 10.2.5 of the paper. Required if `doBayesian` is `true`, ignored otherwise.
+
+### integer `maxNodePop`
+The population above which to perform node division in the binary spanning tree used to estimate posterior weights; see Sec. 10.2.5 of the paper. Ignored unless `doBayesian` is `true`; default value is `1.9`.
+
+### double precision `Ztolerance`
+The fractional uncertainty in $\ln Z$ taken to indicate convergence of the evidence; Sec. 10.2.5 of the paper. Ignored unless `doBayesian`
+is `true`; default value is `0.01`.
+
+## IO Options
+
+### integer `savecount`
+The number of generations that should pass between periodic saves of the population. The default value is `1`, i.e. every generation is saved.
+
+### logical `resume`
+Resume from a previous run. Default is `false`.
+
+
