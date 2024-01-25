@@ -55,4 +55,31 @@ encourage search along individual dimensions. This parameter should be set betwe
 If it is set to `0`, trial vectors will differ from the target vector along only one dimension. If it is set to `1`, trial vectors will be entirely unrelated to their target vectors. This option  is ignored when `jDE` or `lambdajDE` is true and has a default value of `0.9`.
 
 ### double precision `lambda`
-A scale factor linking the best target vector in the population to the initial vector chosen for mutation; see Sec. 10.1.4 of the paper. This may take any value between `0` and `1`, inclusive. If `lambda == 0`, the best vector is not used for mutation. If `lambda == 1`, mutation will use the best vector as the starting point for all new vectors. As a result, setting `lambda > 0` will cause DE to optimise more aggressively. This option is ignored when `jDE` or `lambdajDE` is true and has a default value of `0`.
+A scale factor linking the best target vector in the population to the initial vector chosen for mutation; see Sec. 10.1.4 of the paper. This may take any value between `0` and `1`, inclusive. If `lambda == 0`, the best vector is not used for mutation. If `lambda == 1`, mutation will use the best vector as the starting point for all new vectors. As a result, setting `lambda > 0` will cause Diver to optimise more aggressively. This option is ignored when `jDE` or `lambdajDE` is `true` and has a default value of `0`.
+
+### logical `current`
+Use the current target vector as a base for mutation; see Sec. 10.1.4 of the paper. This option is ignored when jDE or lambdajDE is true and has a default value of `false`.
+
+### logical `expon`
+Use exponential crossover instead of binomial; see Sec. 10.1.4 of the paper. This option is ignored when `jDE` or `lambdajDE` is `true` and has a default value of `false`.
+
+### integer bndry
+Controls the behaviour when trialvectors are outside the allowed boundaries of the parameter space. Should be set to an integer between
+1 and 4:
+* `1` (‘brick wall’): points outside the boundaries are rejected during the selection phase.
+* `2` (‘random reinitialisation’): For each point outside the bounds, a random new valid point is chosen.
+* `3` (‘reflection’): points outside the boundaries are reflected across the limits so that they land inside. This option is recommended if full exploration of the edges of parameter space is desired.
+* `4` or larger (none): boundary conditions are not enforced. This may lead to the population drifting away from the initially specified region of parameter space, and should be used with caution.
+The default value is `1` (‘brick wall’).
+
+### logical `jDE`
+Use self-adaptive rand/1/bin differential evolution, as described in section 10.2.2 of the paper. If this option is true, the values set for `F`, `Cr`, `lambda`, `current`, and `expon` are ignored. This option is ignored when `lambdajDE` is `true`. The default value is `true`.
+
+### logical `lambdajDE`
+Use self-adaptive rand-to-best/1/bin differential evolution, as described in section 10.2.2 of the paper. If this option is `true`, the values set for `F`, `Cr`, `lambda`, `current`, `expon`, and `jDE` are ignored. If less aggressive optimisation is required, we recommend that this be turned off, and `jDE` used instead.
+
+### double precision `convthresh`
+The threshold for convergence of one differential evolution population (a ‘civilisation’). The smoothed fractional improvement in the population over successive generations must drop below this value for a population to achieve convergence. Assuming that the likelihood/objective function (`func()`) has been chosen to return $\ln L$, the smoothed fractional improvement in the mean is defined as: 
+$$ \delta_\text{smooth} =  \frac{1}{n} \sum_{i=j}^{j-n+1} \left(1 - \frac{ \sum_\text{population} \ln L_{i-1} }{ \sum_\text{population} \ln L_{i} } \right) $$
+where $i$ is the generation index, $j$ is the current generation number, and $n$ is the population smoothing length, given by `convsteps`.
+The default value of `convthresh` is 0.001.
