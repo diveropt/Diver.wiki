@@ -79,7 +79,7 @@ Use self-adaptive rand/1/bin differential evolution, as described in section 10.
 Use self-adaptive rand-to-best/1/bin differential evolution, as described in section 10.2.2 of the paper. If this option is `true`, the values set for `F`, `Cr`, `lambda`, `current`, `expon`, and `jDE` are ignored. If less aggressive optimisation is required, we recommend that this be turned off, and `jDE` used instead.
 
 ### double precision `convthresh`
-The threshold for convergence of one differential evolution population (a ‘civilisation’). The smoothed fractional improvement in the population over successive generations must drop below this value for a population to achieve convergence. Assuming that the likelihood/objective function (`func()`) has been chosen to return $\ln L$, the smoothed fractional improvement in the mean is defined as: 
-$$ \delta_\text{smooth} =  \frac{1}{n} \sum_{i=j}^{j-n+1} \left(1 - \frac{ \sum_\text{population} \ln L_{i-1} }{ \sum_\text{population} \ln L_{i} } \right) $$
+The threshold for convergence of one differential evolution population (a ‘civilisation’). The smoothed fractional improvement in the population over successive generations must drop below this value for a population to achieve convergence. Assuming that the likelihood/objective function `func()` has been chosen to return $\ln L$, the smoothed fractional improvement in the mean is defined as:
+$$\delta_\text{smooth} =  \frac{1}{n} \sum_{i=j}^{j-n+1} \left(1 - \frac{ \sum_\text{population} \ln L_{i-1} }{ \sum_\text{population} \ln L_{i} } \right)$$
 where $i$ is the generation index, $j$ is the current generation number, and $n$ is the population smoothing length, given by `convsteps`.
 The default value of `convthresh` is 0.001.
