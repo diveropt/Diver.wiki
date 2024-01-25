@@ -20,7 +20,7 @@ An array of size `D`, giving the desired upper bounds of the parameter space.
 The path to which output files should be saved
 
 # Optional Arguments
-These will generally default to sensible values if left unspecified.
+These will generally default to sensible values if left unspecified. However, note that the default differential evolution control parameters include an aggressive optimisation strategy (`lambdajDE`) and a small population size (10 times the number of dimensions). This will result in a fast run time but may not be optimal for your problem!
 
 ## Parameter Space Options
 
@@ -69,7 +69,7 @@ Use the current target vector as a base for mutation; see Sec. 10.1.4 of the pap
 ### logical `expon`
 Use exponential crossover instead of binomial; see Sec. 10.1.4 of the paper. This option is ignored when `jDE` or `lambdajDE` is `true` and has a default value of `false`.
 
-### integer bndry
+### integer `bndry`
 Controls the behaviour when trialvectors are outside the allowed boundaries of the parameter space. Should be set to an integer between
 1 and 4:
 * `1` (‘brick wall’): points outside the boundaries are rejected during the selection phase.
@@ -146,15 +146,15 @@ Default value is `0` (‘one-shot’).
 ### integer `max_initialisation_attempts`
 Maximum number of times to try to find a valid vector when initialising each member of the initial population if `init_population_strategy > 0`; ignored otherwise. Default value is `10000`.
 
-### double precision max_acceptable_value
-The cutoff value of the objective function below which to consider a candidate initial population member ‘acceptable’ if `init_population_strategy > 0`; ignored otherwise. Default value is $10^6$.
+### double precision `max_acceptable_value`
+The cutoff value of the objective function below which to consider a candidate initial population member ‘acceptable’ if `init_population_strategy > 0`; ignored otherwise. Default value is `10^6`.
 
 ## Other Options
 
 ### c_ptr `context`
 A raw void callback pointer, used to pass information from the driver program to the objective function. This is typically used to pass an external function address, which the objective function then uses to help with its evaluation. Default value is a C null pointer.
 
-### integer verbose
+### integer `verbose`
 The amount of information to print to screen. Recognised values are:
 * `0` (‘Quiet’): Only error messages will be printed.
 * `1` (‘Laconic’): Prints warning messages and a summary at the beginning and end.
