@@ -22,7 +22,7 @@ The path to which output files should be saved
 # Optional Arguments
 These will generally default to sensible values if left unspecified.
 
-## Parameter Space Options 
+## Parameter Space Options
 
 ### integer `nDerived`
 The number of derived quantities to be calculated by the likelihood/objective function.
@@ -46,7 +46,7 @@ the approximate Bayesian evidence has converged; if `doBayesian` is `false`, Div
 The maximum number of generations for the DE run. Usually the default convergence criterion will cause Diver to end the DE run before
 this number has been reached. Default value is `300`.
 
-## Differential Evolution Options
+## Differential Evolution Control Parameters
 
 ### integer `NP`
 The population size. Larger populations take longer to run but are less likely to become trapped in local minima. Small populations run more quickly because they require fewer likelihood/objective evaluations per generation, but they lack diversity and may converge prematurely. The default is set to `10D`; we recommend that `NP` never be set to less than `D`. If Diver is invoked using MPI, the actual population size will be increased from the requested size until it is a multiple of the number of MPI processes to be used.
@@ -120,5 +120,48 @@ The number of generations that should pass between periodic saves of the populat
 
 ### logical `resume`
 Resume from a previous run. Default is `false`.
+
+### logical `disableIO`
+Disables all IO functions. Default is `false`
+
+### logical `outputSam`
+Write samples and derived quantities in an output .sam file. Even if this is false, the .sam file will still be written if discrete
+is non-empty (still true?). Defaults to the opposite of `disableIO`.
+
+### logical `outputRaw`
+Write raw values to an output.raw file. Defaults to the opposite of `disableIO`.
+
+## Population Initialisation Options
+
+### integer `init_population_strategy`
+Strategy to employ when initialising the first generation. Should be set to an integer between `0` and `2`:
+* `0` (‘one-shot’): initialise each member of the first generation to a different random point drawn from between the stated lowerbounds and upperbounds, without regard to its fitness.
+* `1` (‘n-shot’): draw candidate initial population members randomly from between lowerbounds
+and upperbounds. Accept a candidate if its function value is below max_acceptable_value, otherwise attempt to draw an alternative candidate. continue until max_initialisation_attempts is reached, then if a good candidate has still not been found, accept the next candidate without
+regard to its fitness. 
+* `2` (‘fatal n-shot’): as per 1, but throw a hard error if max_initialisation_attempts is reached when initialising any member of the first generation.
+
+Default value is `0` (‘one-shot’).
+
+### integer `max_initialisation_attempts`
+Maximum number of times to try to find a valid vector when initialising each member of the initial population if `init_population_strategy > 0`; ignored otherwise. Default value is `10000`.
+
+### double precision max_acceptable_value
+The cutoff value of the objective function below which to consider a candidate initial population member ‘acceptable’ if `init_population_strategy > 0`; ignored otherwise. Default value is $10^6$.
+
+## Other Options
+
+### c_ptr `context`
+A raw void callback pointer, used to pass information from the driver program to the objective function. This is typically used to pass an external function address, which the objective function then uses to help with its evaluation. Default value is a C null pointer.
+
+### integer verbose
+The amount of information to print to screen. Recognised values are:
+* `0` (‘Quiet’): Only error messages will be printed.
+* `1` (‘Laconic’): Prints warning messages and a summary at the beginning and end.
+* `2` (‘Chatty’): Prints civilisation-level and basic generation-level information.
+* `3` or larger (‘Verbose’): Prints detailed information for each generation.
+
+Default value is `1` (‘Laconic’).
+
 
 
