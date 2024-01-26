@@ -58,8 +58,8 @@ this number has been reached. Default value is `300`.
 The population size. Larger populations take longer to run but are less likely to become trapped in local minima. Small populations run more quickly because they require fewer likelihood/objective evaluations per generation, but they lack diversity and may converge prematurely. The default is set to `10D`; we recommend that `NP` never be set to less than `D`. If Diver is invoked using MPI, the actual population size will be increased from the requested size until it is a multiple of the number of MPI processes to be used.
 
 ### double precision array `F`
-The mutation scale factor(s); see Secs. 10.1.1 and 10.1.4 of the paper. This should be supplied as an array. The scale factor, and the degree to which the population is spread out, together determine the radius around the population in which new points can be proposed. For this reason, `F` should be smaller than `1`, to help convergence, but not too small, to prevent premature convergence. This option is ignored
-when `jDE` or `lambdajDE` is true, and has a default value of `0.7`.
+The mutation scale factor(s); see Secs. 10.1.1 and 10.1.4 of the paper. This should be supplied as an array. The length of the array represents the number of desired population vectors to construct each target vector, and correspondingly, the number in the differential evolution strategy, eg 'rand/1/bin' vs 'rand/2/bin'. The scale factor(s), and the degree to which the population is spread out, together determine the radius around the population in which new points can be proposed. For this reason, `F` should be smaller than `1`, to help convergence, but not too small, to prevent premature convergence. This option is ignored
+when `jDE` or `lambdajDE` is true, and has a default value of `(0.7)`.
 
 ### double precision `Cr`
 The crossover rate; see Secs. 10.1.2 and 10.1.4 of the paper. This option encourages mixing between the trial and target vectors, and can
