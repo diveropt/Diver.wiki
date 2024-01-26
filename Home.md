@@ -1,6 +1,6 @@
 Welcome to the Diver wiki!
 
-This description of the codebase is valid for Version 1.1, and supersedes the description in our original paper.
+This description of the codebase is a work in progress. It describes Version 1.1, and supersedes the description in our original paper.
 
 ## Basic Functionality
 
