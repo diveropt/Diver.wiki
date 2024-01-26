@@ -2,7 +2,7 @@ All the arguments passed to the function `diver()` or `cdiver()`.
 
 # Mandatory Arguments
 
-### double precision `func()`
+### double precision function `func()`
 The objective function to optimise, assumed to be positive definite; should generally correspond to the negative log-likelihood for statistical scans. See example driving programs for suggested use. Must take the following arguments:
 * double precision `params`: An array of size equal to the sum of `D` (the dimensionality of the parameter space) and `nDerived`, the number of derived quantities to be output in the run.
 * integer `fcall`: The total number of calls to func; should be incremented appropriately by the objective function.
