@@ -10,10 +10,10 @@ The objective function to optimise, assumed to be positive definite; should gene
 * logical `validvector`: A flag set by Diver. If this is false, the point in parameter space represented by params is outside the specified parameter boundaries, and should not be evaluated.
 * c_ptr `context`: A context pointer, allowing the driving program to pass arbitrary information to func. Can be modified in a call to func, and will retain its value the next time the function is called.
 
-### double precision `lowerbounds`
+### double precision array `lowerbounds`
 An array of size `D`, giving the desired lower bounds of the parameter space.
 
-### double precision `upperbounds`
+### double precision array `upperbounds`
 An array of size `D`, giving the desired upper bounds of the parameter space.
 
 ### character `path`
@@ -29,7 +29,13 @@ The number of derived quantities to be calculated by the likelihood/objective fu
 If `outputSam` is true, these are saved in human-readable format along with the original parameters
 in a .sam file. Default value is `0`.
 
-### integer `discrete`
+### double precision array `bestFitParams`
+An array which be modified by diver to contain the best-fit parameters at the end of the code's run. Must have length `D`.
+
+### double precision array `bestFitDerived`
+An array which be modified by diver to contain the derived parameters for the best-fit point at the end of the code's run. Must have length `nDerived`.
+
+### integer array `discrete`
 A vector listing all dimensions of the parameter space that should be treated as discrete parameters. Default value is `empty`. See Sec. 10.2.3 of the paper for details.
 
 ### logical `partitionDiscrete`
@@ -51,7 +57,7 @@ this number has been reached. Default value is `300`.
 ### integer `NP`
 The population size. Larger populations take longer to run but are less likely to become trapped in local minima. Small populations run more quickly because they require fewer likelihood/objective evaluations per generation, but they lack diversity and may converge prematurely. The default is set to `10D`; we recommend that `NP` never be set to less than `D`. If Diver is invoked using MPI, the actual population size will be increased from the requested size until it is a multiple of the number of MPI processes to be used.
 
-### double precision `F`
+### double precision array `F`
 The mutation scale factor(s); see Secs. 10.1.1 and 10.1.4 of the paper. This should be supplied as an array. The scale factor, and the degree to which the population is spread out, together determine the radius around the population in which new points can be proposed. For this reason, `F` should be smaller than `1`, to help convergence, but not too small, to prevent premature convergence. This option is ignored
 when `jDE` or `lambdajDE` is true, and has a default value of `0.7`.
 
@@ -103,7 +109,7 @@ Remove duplicate vectors within a single generation. Turning this on is generall
 ### logical `doBayesian`
 Estimate posterior weights of population members, and the natural log of the Bayesian evidence $\ln Z$; see Sec. 10.2.5 of the paper. Default value is `false`.
 
-### double precision `prior()`
+### double precision function `prior()`
 The prior function to be accounted for in approximate Bayesian computations; see Sec. 10.2.5 of the paper. Required if `doBayesian` is `true`, ignored otherwise.
 
 ### integer `maxNodePop`
@@ -113,7 +119,7 @@ The population above which to perform node division in the binary spanning tree 
 The fractional uncertainty in $\ln Z$ taken to indicate convergence of the evidence; Sec. 10.2.5 of the paper. Ignored unless `doBayesian`
 is `true`; default value is `0.01`.
 
-## IO Options
+## Save and Resume
 
 ### integer `savecount`
 The number of generations that should pass between periodic saves of the population. The default value is `1`, i.e. every generation is saved.
@@ -121,15 +127,6 @@ The number of generations that should pass between periodic saves of the populat
 ### logical `resume`
 Resume from a previous run. Default is `false`.
 
-### logical `disableIO`
-Disables all IO functions. Default is `false`
-
-### logical `outputSam`
-Write samples and derived quantities in an output .sam file. Even if this is false, the .sam file will still be written if discrete
-is non-empty (still true?). Defaults to the opposite of `disableIO`.
-
-### logical `outputRaw`
-Write raw values to an output.raw file. Defaults to the opposite of `disableIO`.
 
 ## Population Initialisation Options
 
@@ -143,16 +140,31 @@ regard to its fitness.
 
 Default value is `0` (‘one-shot’).
 
+### logical `discard_unfit_points`
+During runtime, recalculate any trial vector whose fitness is above `max_acceptable_value`. Likely incompatible with any objective function that makes MPI calls of its own. Default value is `false`.
+
 ### integer `max_initialisation_attempts`
 Maximum number of times to try to find a valid vector when initialising each member of the initial population if `init_population_strategy > 0`; ignored otherwise. Default value is `10000`.
 
 ### double precision `max_acceptable_value`
 The cutoff value of the objective function below which to consider a candidate initial population member ‘acceptable’ if `init_population_strategy > 0`; ignored otherwise. Default value is `10^6`.
 
+## IO Options
+
+### logical `disableIO`
+Disables all IO functions. Default is `false`
+
+### logical `outputRaw`
+Write raw values to an output.raw file. Defaults to the opposite of `disableIO`.
+
+### logical `outputSam`
+Write samples and derived quantities in an output .sam file. Even if this is false, the .sam file will still be written if discrete
+is non-empty (still true?). Defaults to the opposite of `disableIO`.
+
 ## Other Options
 
-### c_ptr `context`
-A raw void callback pointer, used to pass information from the driver program to the objective function. This is typically used to pass an external function address, which the objective function then uses to help with its evaluation. Default value is a C null pointer.
+### integer `seed`
+Seed used for random number generation; non-positive or absent means seed from the system clock.
 
 ### integer `verbose`
 The amount of information to print to screen. Recognised values are:
@@ -162,6 +174,9 @@ The amount of information to print to screen. Recognised values are:
 * `3` or larger (‘Verbose’): Prints detailed information for each generation.
 
 Default value is `1` (‘Laconic’).
+
+### c_ptr `context`
+A raw void callback pointer, used to pass information from the driver program to the objective function. This is typically used to pass an external function address, which the objective function then uses to help with its evaluation. Default value is a C null pointer.
 
 
 
