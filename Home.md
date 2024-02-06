@@ -10,15 +10,28 @@ To run Diver, call the function `diver()` in Fortran or `cdiver()` in C/C++. At 
 
 Diver will return a double-precision real, which represents the minimum value found for the objective function. Values of the best fit parameters and derived parameters can be retrieved by providing `diver()` or `cdiver()` with empty arrays `bestFitParams` and `bestFitDerived` of the correct size. However, by default Diver also generates output files containing complete information about the evolution of the population over the run as well as the runtime options passed to Diver. These files can be used to map out the objective function, resume stopped runs, and more. For more information see [Output Files](https://github.com/patscott/Diver/wiki/Output-Files).
 
-To see how to integrate diver into your own codes, please see the example codes in the main directory of the repository. 
+To see how to write a driving program for diver, please see the example codes in the main directory of the repository. 
 
 For a description of the code, see [Source Files](https://github.com/patscott/Diver/wiki/Source-Files)
 
 ## Differential Evolution
 
-* Basic description of Differential Evolution. Diver can be run using any of the classic differential evolution strategies, but we recommend using the self-adaptive variants jDE (less agressive) and lambdajDE (more agressive) instead.
+* Differential Evoloution is a population-based global optimisation algorithm. Members of the population are chosen using vector addition, somewhat like the Nelder-Mead simplex method, but using the existing members of the population as a starting point. The population is then "evolved" over many generations. The distribution and diversity of population members play a vital role in the success of the algorithm. For a complete description, please see section 10 of the paper included in this repository. 
 
-* Basic description of self-adaptive Differential Evolution as implemented in Diver, i.e. jDE and lambdajDE. 
+Differential Evolution typically requires three control parameters: `F` (scale factor), `Cr` (crossover rate), and `NP` (population size). 
+
+The population size `NP` is the most important parameter, since the extent of the population greatly informs its future evolution. Too small a population will lead to premature convergence; we recommend a population several orders of magnitude larger than the number of dimensions, but this depends on the complexity of the objective function. 
+
+The scale factor `F` is the next most important parameter. It is generally a number between 0 and 1, noninclusive, but we offer the ability to use multiple scale factors as well. This parameter controls contraction of the population, and thus strongly affects convergence behaviour. If the scale factor is too large, the population will take a long time to converge; if too small, the population may prematurely converge.
+
+Finally, the crossover rate `Cr` allows for searching in a way that decouples the dimensions. It is a number between 0 and 1, inclusive. A large crossover rate will tend to produce new points differing along a small number of dimensions, and may be superior if the dimensions in your problem are highly uncorrelated. Conversely, a small crossover rate will mostly search across all dimensions simultaneously, and may be superior if the dimensions in your objective function are highly correlated. 
+
+## Self-Adaptive Differential Evolution
+Diver can be run using any of the classic differential evolution strategies, but we recommend using the self-adaptive variants jDE (less agressive) and lambdajDE (more agressive) instead. The default behaviour of diver is to use lambdajDE.
+
+The benefit of jDE is that the control parameters `F` and `Cr` no longer need to be specified. Instead they are initially chosen randomly for each member of the population, with a 10% chance of being updated each generation, but are otherwise inherited. In principle, this should allow "good" choices of `F` and `Cr` to be preferentially retained, while increasing diversity. In practice we have found this strategy to be robust.
+
+We also offer a more agressive self-adaptive strategy, which we call lambdajDE. This works as in standard jDE, but additionally uses the location of the current best-fit member of the population to suggest new population members via the self-adaptive parameter `lambda` (ie using a rand-to-best/1/bin evolution strategy instead of rand/1/bin). This will lead to faster convergence, which may or may not be desirable, depending on the complexity of your objective function.
 
 * Strengths and weaknesses of DE vs other algorithms
 
