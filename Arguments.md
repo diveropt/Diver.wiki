@@ -16,11 +16,11 @@ An array of size `D`, giving the desired lower bounds of the parameter space.
 ### double precision array `upperbounds`
 An array of size `D`, giving the desired upper bounds of the parameter space.
 
-### character `path`
-The path to which output files should be saved
-
 # Optional Arguments
 These will generally default to sensible values if left unspecified. However, note that the default differential evolution control parameters include an aggressive optimisation strategy (`lambdajDE`) and a small population size (10 times the number of dimensions). This will result in a fast run time but may not be optimal for your problem!
+
+### character `path`
+The path to which output files should be saved. This argument is mandatory unless `disableIO` is `true`.
 
 ## Parameter Space Options
 
