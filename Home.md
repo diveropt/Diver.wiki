@@ -16,7 +16,7 @@ For a description of the code, see [Source Files](https://github.com/patscott/Di
 
 ## Differential Evolution
 
-* Differential Evoloution is a population-based global optimisation algorithm. Members of the population are chosen using vector addition, somewhat like the Nelder-Mead simplex method, but using the existing members of the population as a starting point. The population is then "evolved" over many generations. The distribution and diversity of population members play a vital role in the success of the algorithm. For a complete description, please see section 10 of the paper included in this repository. 
+Differential Evoloution is a population-based global optimisation algorithm. Members of the population are chosen using vector addition, somewhat like the Nelder-Mead simplex method, but using the existing members of the population as a starting point. The population is then "evolved" over many generations. The distribution and diversity of population members play a vital role in the success of the algorithm. For a complete description, please see section 10 of the paper included in this repository. 
 
 Differential Evolution typically requires three control parameters: `F` (scale factor), `Cr` (crossover rate), and `NP` (population size). 
 
