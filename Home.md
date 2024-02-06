@@ -12,7 +12,7 @@ Diver will return a double-precision real, which represents the minimum value fo
 
 To see how to write a driving program for diver, please see the example codes in the main directory of the repository. 
 
-For a description of the code, see [Source Files](https://github.com/patscott/Diver/wiki/Source-Files)
+For a description of the code, see [Source Code](https://github.com/patscott/Diver/wiki/Source-Code)
 
 ## Differential Evolution
 
