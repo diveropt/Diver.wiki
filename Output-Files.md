@@ -1,5 +1,3 @@
-# Output Files
-
 Diver can produce up to four output files. Output file generation can be disabled with `disableIO = true`.
 
 The location of the output files will be determined by the argument `path`.
