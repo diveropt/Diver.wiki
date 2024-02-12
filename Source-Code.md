@@ -17,7 +17,7 @@ Contains routines to allow binomial or exponential crossover, or self-adaptive c
 Performs selection of the next generation of vectors, applies boundary conditions, and removes duplicate vectors to ensure population diversity. If MPI is used, this is where most MPI routines are called.
 
 ## `converge.f90`
-Checks whether the population has converged sufficiently to end the current DE run.
+Checks whether the population has converged sufficiently to end the current differential evolution run.
 
 ## `io.f90`
 Saves the parameters of the run as well as the population at regular intervals. Contains routines to continue a run that was stopped partway through.
