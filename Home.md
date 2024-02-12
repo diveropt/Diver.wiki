@@ -33,7 +33,6 @@ With self-adaptive differential evolution, the control parameters `F` and `Cr` n
 
 We also offer a more agressive self-adaptive strategy, which we call lambdajDE. This works as in standard jDE, but additionally uses the location of the current best-fit member of the population to suggest new population members via the self-adaptive parameter `lambda` (ie using a rand-to-best/1/bin evolution strategy instead of rand/1/bin). This will lead to faster convergence, which may or may not be desirable, depending on the complexity of your objective function.
 
-* Strengths and weaknesses of DE vs other algorithms
 
 ## Other Features of the Diver package
 
