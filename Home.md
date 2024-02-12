@@ -4,13 +4,13 @@ This description of the codebase is a work in progress. It describes Version 1.1
 
 ## Basic Functionality
 
-For a description of the makefiles, see the readme. (note: add information about using MPI)
+Diver is a Fortran 2008 program with C and C++ wrappers and optional parallelisation using MPI. For a description of the makefiles, see the readme. 
 
-To run Diver, call the function `diver()` in Fortran or `cdiver()` in C/C++. At minimum, you must pass it an objective function `func()`, which diver will attempt to find the minimum of, and two arrays `lowerbounds` and `upperbounds`, which define the allowed range of parameter space. For a complete description of the input arguments, including the required arguments of `func()`, see [Arguments](https://github.com/patscott/Diver/wiki/Arguments).
+Diver is invoked by calling the Fortran function `diver()` defined in `de.f90`. For C/C++, call the function `cdiver()` with the header files `diver.h` or `diver.hpp`. At minimum, you must pass it an objective function `func()`, which diver will attempt to find the minimum of, and two arrays `lowerbounds` and `upperbounds`, which define the allowed range of parameter space. For a complete description of the input arguments, including the required arguments of `func()`, see [Arguments](https://github.com/patscott/Diver/wiki/Arguments).
 
 Diver will return a double-precision real, which represents the minimum value found for the objective function. Values of the best fit parameters and derived parameters can be retrieved by providing `diver()` or `cdiver()` with empty arrays `bestFitParams` and `bestFitDerived` of the correct size. However, by default Diver also generates output files containing complete information about the evolution of the population over the run as well as the runtime options passed to Diver. These files can be used to map out the objective function, resume stopped runs, and more. For more information see [Output Files](https://github.com/patscott/Diver/wiki/Output-Files).
 
-To see how to write a driving program for diver, please see the example codes in the main directory of the repository. 
+For examples of driving programs for Diver, please see `example_f`, `example_c`, and `example_cpp` in the main directory of the repository. 
 
 For a description of the code, see [Source Code](https://github.com/patscott/Diver/wiki/Source-Code)
 
