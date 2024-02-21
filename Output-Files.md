@@ -7,18 +7,31 @@ The complete range of Diver settings in use in the current run, including option
 
 ## `path.devo` 
 Convergence and other dynamic runtime information. This is the file to check for evaluating the progress of a given run. Its contents are as follows:
-civilisation number, generation number, Z, 〈P^2〉, ∆Z, unpolished Z, Ns, individuals saved, number of calls to func
+* civilisation number, 
+* generation number, 
+* $Z$, 
+* $\langle P^2 \rangle$, 
+* $\Delta Z$, 
+* unpolished $Z$, 
+* $N_s$, 
+* individuals saved,
+* number of calls to `func`
 
-fitness at best fit θbest, raw (non-discretised) parameter values at θbest, parameter values and derived quantities at θbest
+* fitness at best fit $\theta_\text{best}$, 
+* raw (non-discretised) parameter values at $\theta_\text{best}$, 
+* parameter values and derived quantities at $\theta_\text{best}$
 
-fitnesses of current population, raw parameters of current population, parameters & derived quantities of current pop.
+* fitnesses of current population, 
+* raw parameters of current population, 
+* parameters & derived quantities of current population.
 
-if jDE or lambdajDE:
-F values of current population,
-Cr values of current population,
-λ values of current population
+* if `jDE` or `lambdajDE`:
+  * F values of current population,
+  * Cr values of current population,
+  * λ values of current population
 
-δsmooth, individual contributions to δsmooth from each of the last convsteps generations
+* $\delta_\text{smooth}$, 
+* individual contributions to $\delta_\text{smooth}$ from each of the last `convsteps` generations
 
 Further information can be found in the routine `save_state` of `io.f90`. Like the `.rparam` file, this file is created during the first save operation.
 
