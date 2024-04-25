@@ -31,7 +31,7 @@ perform multi-objective optimisation where the value of
 each fitness function depends (preferably only weakly)
 on the best-fit parameters of the other subpopulations.
 
-Relevant arguments to pass to `diver()`:
- * `nDiscrete` (int): the total number of discrete parameters
- * `discrete` (int array): the indices of the discrete parameters. Note that Diver assumes that the index start at 1.
+Relevant arguments to pass to `diver()` or `cdiver()`:
+ * `nDiscrete` (int, C/C++ only): the total number of discrete parameters. Note that this argument is *only* required for the C/C++ wrapper, and should not be used when calling Diver from Fortran.
+ * `discrete` (int array): the indices of the discrete parameter, using 1-based array indexing.
  * `partitionDiscrete`(logical): if true, uses the discrete parameters as labels to partition the population
