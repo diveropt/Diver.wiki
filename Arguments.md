@@ -35,8 +35,11 @@ An array which be modified by diver to contain the best-fit parameters at the en
 ### double precision array `bestFitDerived`
 An array which be modified by diver to contain the derived parameters for the best-fit point at the end of the code's run. Must have length `nDerived`.
 
+### integer `nDiscrete` (cdiver only!)
+The number of discrete dimensions. Must match the size of `discrete`. This parameter is only required when using the C/C++ implementation of Diver, and should not be used with Fortran.
+
 ### integer array `discrete`
-A vector listing all dimensions of the parameter space that should be treated as discrete parameters (nb: using 1-based indexing). Default value is `empty`. See [Discrete Parameters](https://github.com/patscott/Diver/wiki/Discrete-Parameters) for more details.
+A vector listing all dimensions of the parameter space that should be treated as discrete parameters. Note that the indexing starts from 1. Default value is `empty`. See [Discrete Parameters](https://github.com/patscott/Diver/wiki/Discrete-Parameters) for more details.
 
 ### logical `partitionDiscrete`
 Evolve discrete parameters as separate populations. Default is `false`. See [Discrete Parameters](https://github.com/patscott/Diver/wiki/Discrete-Parameters) for more details.
