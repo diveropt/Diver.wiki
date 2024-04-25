@@ -40,11 +40,7 @@ We also offer a more agressive self-adaptive strategy, which we call lambdajDE. 
   * mandatory arguments to the function
   * context pointer
 * [Discrete Parameters](https://github.com/patscott/Diver/wiki/Discrete-Parameters)
-* Population Diversity
-  * Duplicate individuals + weeding
-  * Convergence criteria
-  * Initialisation criteria
-  * `discard_unfit_points`
+* [Population Diversity](https://github.com/patscott/Diver/wiki/Population-Diversity)
 * Approximate posterior and evidence estimates
   * note that differential evolution does not automatically provide this (unlike MCMC/Nested Sampling), but it is an algorithm suited to mapping out objective functions
 * Parallelisation with MPI
