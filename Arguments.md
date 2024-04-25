@@ -36,11 +36,10 @@ An array which be modified by diver to contain the best-fit parameters at the en
 An array which be modified by diver to contain the derived parameters for the best-fit point at the end of the code's run. Must have length `nDerived`.
 
 ### integer array `discrete`
-A vector listing all dimensions of the parameter space that should be treated as discrete parameters. Default value is `empty`. See Sec. 10.2.3 of the paper for details.
+A vector listing all dimensions of the parameter space that should be treated as discrete parameters (nb: using 1-based indexing). Default value is `empty`. See [Discrete Parameters](https://github.com/patscott/Diver/wiki/Discrete-Parameters) for more details.
 
 ### logical `partitionDiscrete`
-Evolve discrete parameters as separate populations. Default is `false`. See Sec. 10.2.3 of the paper for
-details.
+Evolve discrete parameters as separate populations. Default is `false`. See [Discrete Parameters](https://github.com/patscott/Diver/wiki/Discrete-Parameters) for more details.
 
 ## Iteration Count Options
 
