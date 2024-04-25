@@ -1,5 +1,5 @@
 Diver offers the ability to label one or more parameters
-as discrete rather than continuous, using the discrete
+as discrete rather than continuous, using the `discrete`
 keyword. This may be desirable because some parameter(s) are indeed discrete at some fundamental level,
 or simply as a means of labelling a set of individual fits
 that are interrelated in some way.
@@ -19,7 +19,7 @@ representation of the parameters (to allow runs to be
 properly resumed), whereas the desired integer values
 are output in a .sam file (see [Output Files](https://github.com/patscott/Diver/wiki/Output-Files)).
 
-The partitionDiscrete option can also be used to
+The `partitionDiscrete` option can also be used to
 partition the DE population evenly into the allowed
 values of the discrete parameters. With this option,
 no vector is allowed to change its discrete value. This
@@ -30,3 +30,8 @@ problems. One useful application of this option is to
 perform multi-objective optimisation where the value of
 each fitness function depends (preferably only weakly)
 on the best-fit parameters of the other subpopulations.
+
+Relevant arguments to pass to `diver()`:
+ * `nDiscrete` (int): the total number of discrete parameters
+ * `discrete` (int array): the indices of the discrete parameters. Note that Diver assumes that the index start at 1.
+ * `partitionDiscrete`(logical): if true, uses the discrete parameters as labels to partition the population
