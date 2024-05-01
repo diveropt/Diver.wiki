@@ -14,7 +14,7 @@ For examples of driving programs for Diver, please see `example_f`, `example_c`,
 
 For a description of the codebase, see [Source Code](https://github.com/patscott/Diver/wiki/Source-Code)
 
-## Differential Evolution
+## Differential Evolution Control Parameters
 
 Differential evoloution is a population-based global optimisation heuristic. Members of the population are chosen using vector addition, reminiscent of the Nelder-Mead simplex method. The population is then "evolved" over many generations. The distribution and diversity of population members play a vital role in the success of the algorithm. For a complete description, please see section 10 of the paper included in this repository. 
 
@@ -32,6 +32,8 @@ Diver can be run using any of the classic differential evolution strategies, but
 With self-adaptive differential evolution, the control parameters `F` and `Cr` no longer need to be specified. Instead they are initially chosen randomly for each member of the population, with a 10% chance of being updated each generation, but are otherwise inherited. In principle, this should allow "good" choices of `F` and `Cr` to be preferentially retained, while increasing diversity. In practice we have found this strategy to be robust.
 
 We also offer a more agressive self-adaptive strategy, which we call lambdajDE. This works as in standard jDE, but additionally uses the location of the current best-fit member of the population to suggest new population members via the self-adaptive parameter `lambda` (ie using a rand-to-best/1/bin evolution strategy instead of rand/1/bin). This will lead to faster convergence, which may or may not be desirable, depending on the complexity of your objective function.
+
+For details on how to specify control parameters, mutation and crossover strategies, and boundary conditions, see [this section](https://github.com/patscott/Diver/wiki/Arguments#differential-evolution-control-parameters) of the Arguments wiki page.
 
 
 ## Other Features of the Diver package
