@@ -3,12 +3,12 @@ All the arguments passed to the function `diver()` or `cdiver()`.
 # Mandatory Arguments
 
 ### double precision function `func()`
-The objective function to optimise, assumed to be positive definite; should generally correspond to the negative log-likelihood for statistical scans. See example driving programs for suggested use. Must take the following arguments:
+The objective function to be minimised, assumed to be positive definite; should generally correspond to the negative log-likelihood for statistical scans. See example driving programs for suggested use. Must take the following arguments:
 * double precision `params`: An array of size equal to the sum of `D` (the dimensionality of the parameter space) and `nDerived`, the number of derived quantities to be output in the run.
-* integer `fcall`: The total number of calls to func; should be incremented appropriately by the objective function.
+* integer `fcall`: The total number of calls to `func()`; should be incremented appropriately by `func()`. The value of `fcall` will be saved to the .devo output file. It's not critical for the proper functioning of Diver, but it is a useful metric.
 * logical `quit`: A flag set by the objective function. If this is ever set to true, Diver will save and quit at the end of the current generation.
-* logical `validvector`: A flag set by Diver. If this is false, the point in parameter space represented by params is outside the specified parameter boundaries, and should not be evaluated.
-* c_ptr `context`: A context pointer, allowing the driving program to pass arbitrary information to func. Can be modified in a call to func, and will retain its value the next time the function is called.
+* logical `validvector`: A flag set by Diver. If this is false, the point in parameter space represented by params is outside the specified parameter boundaries. Evaluation of the objective function can safely be skipped (and should, for performance reasons).
+* c_ptr `context`: A context pointer, allowing the driving program to pass arbitrary information to `func()`. Can be modified in a call to `func()`, and will retain its value the next time the function is called.
 
 ### double precision array `lowerbounds`
 An array of size `D`, giving the desired lower bounds of the parameter space.
@@ -90,7 +90,7 @@ The default value is `1` (‘brick wall’).
 Use self-adaptive rand/1/bin differential evolution, as described in section 10.2.2 of the paper. If this option is true, the values set for `F`, `Cr`, `lambda`, `current`, and `expon` are ignored. This option is ignored when `lambdajDE` is `true`. The default value is `true`.
 
 ### logical `lambdajDE`
-Use self-adaptive rand-to-best/1/bin differential evolution, as described in section 10.2.2 of the paper. If this option is `true`, the values set for `F`, `Cr`, `lambda`, `current`, `expon`, and `jDE` are ignored. If less aggressive optimisation is required, we recommend that this be turned off, and `jDE` used instead.
+Use self-adaptive rand-to-best/1/bin differential evolution, as described in section 10.2.2 of the paper. If this option is `true`, the values set for `F`, `Cr`, `lambda`, `current`, `expon`, and `jDE` are ignored. If less aggressive optimisation is required, we recommend that this be turned off, and `jDE` used instead. This option supersedes `jDE` if both are `true`. The default value is `true`.
 
 ## Convergence Options
 
@@ -136,7 +136,7 @@ Resume from a previous run. Default is `false`.
 Strategy to employ when initialising the first generation. Should be set to an integer between `0` and `2`:
 * `0` (‘one-shot’): initialise each member of the first generation to a different random point drawn from between the stated lowerbounds and upperbounds, without regard to its fitness.
 * `1` (‘n-shot’): draw candidate initial population members randomly from between lowerbounds
-and upperbounds. Accept a candidate if its function value is below max_acceptable_value, otherwise attempt to draw an alternative candidate. continue until max_initialisation_attempts is reached, then if a good candidate has still not been found, accept the next candidate without
+and upperbounds. Accept a candidate if its function value is below max_acceptable_value, otherwise attempt to draw an alternative candidate. Continue until max_initialisation_attempts is reached, then if a good candidate has still not been found, accept the next candidate without
 regard to its fitness. 
 * `2` (‘fatal n-shot’): as per 1, but throw a hard error if max_initialisation_attempts is reached when initialising any member of the first generation.
 
@@ -166,7 +166,7 @@ is non-empty (still true?). Defaults to the opposite of `disableIO`.
 ## Other Options
 
 ### integer `seed`
-Seed used for random number generation; non-positive or absent means seed from the system clock.
+Seed used for random number generation; a non-positive or absent value seeds from the system clock. Default behaviour is to use the system clock.
 
 ### integer `verbose`
 The amount of information to print to screen. Recognised values are:
