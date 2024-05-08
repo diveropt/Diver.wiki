@@ -5,7 +5,7 @@ All the arguments passed to the function `diver()` or `cdiver()`.
 ### double precision function `func()`
 The objective function to be minimised, assumed to be positive definite; should generally correspond to the negative log-likelihood for statistical scans. See example driving programs for suggested use. Must take the following arguments:
 * double precision `params`: An array of size equal to the sum of `D` (the dimensionality of the parameter space) and `nDerived`, the number of derived quantities to be output in the run.
-* integer `fcall`: The total number of calls to `func()`; should be incremented appropriately by `func()`. The value of `fcall` will be saved to the .devo output file. It's not critical for the proper functioning of Diver, but it is a useful metric.
+* integer `fcall`: The total number of calls to `func()`; should be incremented appropriately by `func()`. The value of `fcall` will be saved to the .devo output file. It isn't used internally by Diver, but is a very useful metric.
 * logical `quit`: A flag set by the objective function. If this is ever set to true, Diver will save and quit at the end of the current generation.
 * logical `validvector`: A flag set by Diver. If this is false, the point in parameter space represented by params is outside the specified parameter boundaries. Evaluation of the objective function can safely be skipped (and should, for performance reasons).
 * c_ptr `context`: A context pointer, allowing the driving program to pass arbitrary information to `func()`. Can be modified in a call to `func()`, and will retain its value the next time the function is called.
